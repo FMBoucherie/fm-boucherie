@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Back-office — F.M. Boucherie</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="images/logo.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page container">
+    <div id="denied" class="panel hidden"></div>
+
+    <section id="admin" class="hidden">
+      <div class="row-between" style="flex-wrap:wrap;margin-bottom:1rem">
+        <h1 style="margin:0">Back-office</h1>
+        <span class="muted small" id="live">● Temps réel</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="st-new">0</strong><span>Nouvelles commandes</span></div>
+        <div class="stat"><strong id="st-prep">0</strong><span>En préparation / livraison</span></div>
+        <div class="stat"><strong id="st-tomorrow">0</strong><span>Livraisons demain</span></div>
+        <div class="stat"><strong id="st-ca">0 €</strong><span>CA du mois (hors annulées)</span></div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-pane="orders">Commandes</button>
+        <button class="tab" data-pane="products">Produits & prix</button>
+        <button class="tab" data-pane="zones">Zones de livraison</button>
+      </div>
+
+      <div data-panel="orders">
+        <div class="toolbar">
+          <select id="f-status">
+            <option value="actives">Commandes en cours</option>
+            <option value="all">Toutes</option>
+            <option value="nouvelle">Nouvelles</option>
+            <option value="en_preparation">En préparation</option>
+            <option value="en_livraison">En livraison</option>
+            <option value="livree">Livrées</option>
+            <option value="annulee">Annulées</option>
+          </select>
+          <input type="date" id="f-date" title="Date de livraison">
+          <input type="search" id="f-q" placeholder="Nom, téléphone, n°…">
+          <button class="btn btn-ghost btn-sm" id="f-reset">Réinitialiser</button>
+        </div>
+        <div id="orders"></div>
+      </div>
+
+      <div data-panel="products" class="hidden">
+        <div class="panel table-wrap">
+          <table>
+            <thead><tr><th></th><th>Produit</th><th>Unité</th><th>Prix €</th><th>Promo €</th><th>Stock</th><th>En vente</th><th></th></tr></thead>
+            <tbody id="products"></tbody>
+          </table>
+          <p class="hint">Promo vide = pas de promotion. Stock vide = illimité (en kg ou en pièces selon l'unité).</p>
+        </div>
+        <form id="new-product" class="panel form-grid">
+          <h3 class="full" style="margin:0">Ajouter un produit</h3>
+          <label>Nom<input name="name" required></label>
+          <label>Catégorie<select name="category"><option value="porc">Porc</option><option value="volaille">Volaille</option><option value="autre">Accompagnement</option></select></label>
+          <label>Unité<select name="unit"><option value="kg">Au kg</option><option value="piece">À la pièce</option></select></label>
+          <label>Prix (€)<input name="price" type="number" step="0.01" min="0" required></label>
+          <label class="full">Description<input name="description"></label>
+          <label class="full">Image (chemin ou URL)<input name="image_url" placeholder="images/produits/mon-produit.jpg"></label>
+          <button class="btn btn-gold full" type="submit">Ajouter au catalogue</button>
+        </form>
+      </div>
+
+      <div data-panel="zones" class="hidden">
+        <div class="panel table-wrap">
+          <table>
+            <thead><tr><th>Code postal</th><th>Commune</th><th>Frais €</th><th>Minimum €</th><th>Active</th><th></th></tr></thead>
+            <tbody id="zones"></tbody>
+          </table>
+        </div>
+        <form id="new-zone" class="panel form-grid">
+          <h3 class="full" style="margin:0">Ajouter une commune</h3>
+          <label>Code postal<input name="postcode" required maxlength="5"></label>
+          <label>Commune<input name="city" required></label>
+          <label>Frais (€)<input name="fee" type="number" step="0.5" min="0" value="8" required></label>
+          <label>Minimum (€)<input name="min_order" type="number" step="1" min="0" value="30" required></label>
+          <button class="btn btn-gold full" type="submit">Ajouter</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

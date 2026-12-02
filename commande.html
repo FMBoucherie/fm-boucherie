@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finaliser ma commande — F.M. Boucherie</title>
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="manifest" href="manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page container">
+    <h1>Finaliser ma commande</h1>
+
+    <div id="empty" class="panel success hidden">
+      <div class="big">🛒</div>
+      <h2>Votre panier est vide</h2>
+      <a href="index.html#catalogue" class="btn btn-gold">Voir les produits</a>
+    </div>
+
+    <div id="done" class="panel success hidden"></div>
+
+    <form id="checkout" class="checkout hidden" novalidate>
+      <div>
+        <div class="panel" id="login-hint">
+          <p style="margin:0">Déjà client ? <a href="compte.html?retour=commande.html">Connectez-vous</a> pour retrouver vos adresses et suivre vos commandes. Vous pouvez aussi commander sans compte.</p>
+        </div>
+
+        <div class="panel">
+          <h2>1. Vos coordonnées</h2>
+          <div class="form-grid">
+            <label class="full">Nom et prénom *<input name="customer_name" required autocomplete="name"></label>
+            <label>Téléphone *<input name="phone" type="tel" required autocomplete="tel" placeholder="06 12 34 56 78"></label>
+            <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="pour recevoir le suivi"></label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>2. Adresse de livraison</h2>
+          <label id="saved-wrap" class="hidden" style="margin-bottom:1rem">Mes adresses enregistrées
+            <select id="saved"><option value="">— Nouvelle adresse —</option></select>
+          </label>
+          <div class="form-grid">
+            <label class="full">Adresse (n°, rue, bâtiment, étage) *<input name="address_line" required autocomplete="street-address"></label>
+            <label>Code postal *<input name="postcode" required inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="13001"></label>
+            <label>Commune *<select name="city" required disabled><option value="">Saisissez le code postal</option></select></label>
+          </div>
+          <p class="hint" id="zone-hint">Nous livrons Marseille et ses environs.</p>
+          <label class="checkbox hidden" id="save-addr-wrap"><input type="checkbox" id="save-addr"> Enregistrer cette adresse dans mon compte</label>
+        </div>
+
+        <div class="panel">
+          <h2>3. Créneau de livraison</h2>
+          <div class="form-grid">
+            <label>Jour *<select name="delivery_date" required></select></label>
+            <div><span style="font-size:.88rem;font-weight:500;color:#d9d4ca">Horaire *</span>
+              <div class="radio-cards" id="slots" style="margin-top:.35rem"></div></div>
+            <label class="full">Instructions pour le livreur<textarea name="notes" rows="2" placeholder="Code d'accès, interphone, préférence de découpe…"></textarea></label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>4. Paiement à la livraison</h2>
+          <div class="radio-cards">
+            <label class="radio-card"><input type="radio" name="payment_method" value="especes" checked><span>💶 Espèces</span></label>
+            <label class="radio-card"><input type="radio" name="payment_method" value="cb_livraison"><span>💳 Carte bancaire</span></label>
+            <label class="radio-card"><input type="radio" name="payment_method" value="virement"><span>📲 Virement / Wero</span></label>
+          </div>
+          <p class="hint">Vous réglez à la réception de votre commande. Le poids exact peut varier légèrement : le montant final vous est confirmé à la livraison.</p>
+        </div>
+      </div>
+
+      <aside class="panel summary">
+        <h2>Récapitulatif</h2>
+        <div id="lines"></div>
+        <div class="summary-line"><span>Sous-total</span><span id="s-sub"></span></div>
+        <div class="summary-line"><span>Livraison</span><span id="s-fee">—</span></div>
+        <div class="summary-line summary-total"><span>Total</span><span id="s-total"></span></div>
+        <p class="hint err hidden" id="min-hint"></p>
+        <label class="checkbox small" style="margin:.8rem 0"><input type="checkbox" id="cgv" required> J'accepte les <a href="mentions.html#cgv" target="_blank">conditions générales de vente</a></label>
+        <button class="btn btn-gold btn-block" id="submit" type="submit">Valider ma commande</button>
+        <p class="hint err" id="form-error"></p>
+      </aside>
+    </form>
+  </main>
+  <script type="module" src="js/checkout.js"></script>
+</body>
+</html>

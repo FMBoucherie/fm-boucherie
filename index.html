@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F.M. Boucherie — Viandes fumées artisanales livrées à Marseille</title>
+  <meta name="description" content="Commandez en ligne vos viandes fumées artisanales : cotis, spare ribs, jambonneau, pilons, kwanga… Livraison à Marseille et ses environs.">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <span class="badge-premium">★ Qualité premium ★</span>
+          <h1>F.M <span>–</span> BOUCHERIE</h1>
+          <p class="script hero-script">Spécialités de Viandes Fumées Artisanales</p>
+          <p class="hero-lead">Fumées de manière traditionnelle, commandées en quelques clics et livrées chez vous à Marseille et ses environs.</p>
+          <div class="hero-cta">
+            <a href="#catalogue" class="btn btn-gold">Commander maintenant</a>
+            <a href="#livraison" class="btn btn-outline">Zones de livraison</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="images/produits/spare-ribs.jpg" alt="Spare ribs fumés" class="hv hv1">
+          <img src="images/produits/pilons.jpg" alt="Pilons de poulet fumés" class="hv hv2">
+          <img src="images/produits/saucisse.jpg" alt="Saucisses piquantes fumées" class="hv hv3">
+        </div>
+      </div>
+      <div class="ribbon">Différentes viandes fumées</div>
+    </section>
+
+    <section class="features container">
+      <div class="feature"><span>🔥</span><div><strong>Fumage artisanal</strong><p>Recettes traditionnelles</p></div></div>
+      <div class="feature"><span>⚖️</span><div><strong>Au poids ou à la pièce</strong><p>Par tranche de 500 g</p></div></div>
+      <div class="feature"><span>🚚</span><div><strong>Livraison à domicile</strong><p>Marseille & environs</p></div></div>
+      <div class="feature"><span>💶</span><div><strong>Paiement à la livraison</strong><p>Espèces, CB ou virement</p></div></div>
+    </section>
+
+    <section id="catalogue" class="section container">
+      <div class="section-head">
+        <h2>Nos produits</h2>
+        <div class="chips" id="filters">
+          <button class="chip active" data-cat="all">Tout</button>
+          <button class="chip" data-cat="porc">Porc</button>
+          <button class="chip" data-cat="volaille">Volaille</button>
+          <button class="chip" data-cat="autre">Accompagnements</button>
+        </div>
+      </div>
+      <div class="grid" id="products"><p class="muted">Chargement du catalogue…</p></div>
+    </section>
+
+    <section id="livraison" class="section section-dark">
+      <div class="container two-cols">
+        <div>
+          <h2>Livraison à <span class="red">Marseille</span> et environs</h2>
+          <p>Choisissez votre créneau au moment de la commande. Livraison du <strong>lundi au samedi</strong>, à partir du lendemain.</p>
+          <div class="slots" id="slots-info"></div>
+          <p class="muted small">Votre adresse n'est pas dans la liste ? Appelez-nous, nous trouverons une solution.</p>
+        </div>
+        <div>
+          <h3>Communes desservies</h3>
+          <div class="zones" id="zones"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section container contact">
+      <h2>Une question ? Une commande spéciale ?</h2>
+      <p>Pour les grosses quantités, événements et fêtes, contactez-nous directement.</p>
+      <div class="contact-cards">
+        <a class="contact-card" id="contact-phone" href="#"><span>📞</span><strong></strong><small>Appel ou WhatsApp</small></a>
+        <a class="contact-card" id="contact-mail" href="#"><span>✉️</span><strong></strong><small>Réponse sous 24 h</small></a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/shop.js"></script>
+</body>
+</html>

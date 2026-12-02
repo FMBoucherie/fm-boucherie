@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon compte — F.M. Boucherie</title>
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="manifest" href="manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page container">
+    <div id="demo" class="panel hidden">
+      <h2>Espace client</h2>
+      <p>L'espace client fonctionnera dès que Supabase sera configuré dans <code>js/config.js</code> (voir le guide README).</p>
+    </div>
+
+    <!-- Connexion / inscription -->
+    <section id="auth" class="auth-box hidden">
+      <h1>Mon compte</h1>
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Se connecter</button>
+        <button class="tab" data-tab="signup">Créer un compte</button>
+      </div>
+      <div class="panel">
+        <button class="btn btn-google btn-block" id="google">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          Continuer avec Google
+        </button>
+        <div class="divider">ou par e-mail</div>
+
+        <form id="login-form" class="form-grid">
+          <label class="full">E-mail<input name="email" type="email" required autocomplete="email"></label>
+          <label class="full">Mot de passe<input name="password" type="password" required autocomplete="current-password"></label>
+          <button class="btn btn-gold full" type="submit">Se connecter</button>
+          <button class="link-btn full" type="button" id="forgot">Mot de passe oublié ?</button>
+        </form>
+
+        <form id="signup-form" class="form-grid hidden">
+          <label class="full">Nom et prénom<input name="full_name" required autocomplete="name"></label>
+          <label>Téléphone<input name="phone" type="tel" required autocomplete="tel"></label>
+          <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+          <label class="full">Mot de passe (8 caractères min.)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+          <button class="btn btn-gold full" type="submit">Créer mon compte</button>
+        </form>
+        <p class="hint" id="auth-msg"></p>
+      </div>
+    </section>
+
+    <!-- Nouveau mot de passe (après lien de réinitialisation) -->
+    <section id="reset" class="auth-box hidden">
+      <h1>Nouveau mot de passe</h1>
+      <form id="reset-form" class="panel form-grid">
+        <label class="full">Nouveau mot de passe<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+        <button class="btn btn-gold full" type="submit">Enregistrer</button>
+      </form>
+    </section>
+
+    <!-- Espace connecté -->
+    <section id="me" class="hidden">
+      <div class="row-between" style="margin-bottom:1.2rem;flex-wrap:wrap">
+        <h1 style="margin:0">Bonjour <span id="me-name"></span></h1>
+        <button class="btn btn-ghost btn-sm" id="logout">Se déconnecter</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-pane="orders">Mes commandes</button>
+        <button class="tab" data-pane="addresses">Mes adresses</button>
+        <button class="tab" data-pane="profile">Mes informations</button>
+      </div>
+      <div data-panel="orders" id="orders"></div>
+      <div data-panel="addresses" class="hidden">
+        <div id="addresses"></div>
+        <form id="addr-form" class="panel form-grid">
+          <h3 class="full" style="margin:0">Ajouter une adresse</h3>
+          <label>Nom de l'adresse<input name="label" value="Domicile" required></label>
+          <label>Code postal<input name="postcode" required maxlength="5" inputmode="numeric"></label>
+          <label class="full">Adresse<input name="line1" required></label>
+          <label class="full">Commune<select name="city" required></select></label>
+          <button class="btn btn-gold full" type="submit">Ajouter</button>
+        </form>
+      </div>
+      <form data-panel="profile" id="profile-form" class="panel form-grid hidden">
+        <label class="full">Nom et prénom<input name="full_name"></label>
+        <label>Téléphone<input name="phone" type="tel"></label>
+        <label>E-mail<input name="email" disabled></label>
+        <button class="btn btn-gold full" type="submit">Enregistrer</button>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="js/account.js"></script>
+</body>
+</html>
