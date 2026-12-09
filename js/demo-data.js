@@ -15,7 +15,7 @@ export const DEMO_PRODUCTS = [
   { id: 12, slug: 'kwanga-paris', name: 'Kwanga de Paris', description: 'Pain de manioc traditionnel, fabriqué à Paris.', category: 'autre', unit: 'piece', price: 2, promo_price: null, stock: null, image_url: 'images/produits/kwanga.jpg' },
 ];
 
-const mrs = Array.from({ length: 16 }, (_, i) => ({ postcode: String(13001 + i), city: 'Marseille', fee: 5, min_order: 20 }));
+const mrs = Array.from({ length: 16 }, (_, i) => ({ postcode: String(13001 + i), city: 'Marseille', fee: 0, min_order: 20 }));
 export const DEMO_ZONES = [
   ...mrs,
   { postcode: '13190', city: 'Allauch', fee: 8, min_order: 30 },

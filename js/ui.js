@@ -8,6 +8,7 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 export const unitLabel = (u) => (u === 'kg' ? 'le kg' : 'la pièce');
 export const qtyLabel = (q, u) => (u === 'kg' ? `${Number(q).toLocaleString('fr-FR')} kg` : `${q} pièce${q > 1 ? 's' : ''}`);
 export const step = (u) => (u === 'kg' ? 0.5 : 1);
+export const feeLabel = (f) => (Number(f) > 0 ? euro(f) : 'Offerte');
 export const effectivePrice = (p) => (p.promo_price != null ? Number(p.promo_price) : Number(p.price));
 
 export const STATUS = {

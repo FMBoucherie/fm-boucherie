@@ -1,7 +1,7 @@
 import { SLOTS, DELIVERY_DAYS_AHEAD } from './config.js';
 import { fetchZones, placeOrder, getProfile, db } from './api.js';
 import { cart } from './cart.js';
-import { mountLayout, euro, esc, qtyLabel, PAYMENT } from './ui.js';
+import { mountLayout, euro, esc, qtyLabel, PAYMENT, feeLabel } from './ui.js';
 
 const { products } = await mountLayout();
 const zones = await fetchZones().catch(() => []);
@@ -50,7 +50,7 @@ function onPostcode() {
 function onCity() {
   zone = zones.find((z) => z.postcode === $('postcode').value.trim() && z.city === $('city').value) || null;
   const hint = document.getElementById('zone-hint');
-  if (zone) { hint.className = 'hint ok'; hint.textContent = `✓ Nous livrons ${zone.city} — frais ${euro(zone.fee)}, minimum ${euro(zone.min_order)}.`; }
+  if (zone) { hint.className = 'hint ok'; hint.textContent = `✓ Nous livrons ${zone.city} — livraison ${Number(zone.fee) > 0 ? euro(zone.fee) : 'offerte'}, minimum ${euro(zone.min_order)}.`; }
   updateSummary();
 }
 $('postcode').addEventListener('input', onPostcode);
@@ -63,7 +63,7 @@ function updateSummary() {
   document.getElementById('lines').innerHTML = lines.map(({ product: p, qty, total }) =>
     `<div class="summary-line"><span>${esc(p.name)} <span class="muted">× ${qtyLabel(qty, p.unit)}</span></span><span>${euro(total)}</span></div>`).join('');
   document.getElementById('s-sub').textContent = euro(sub);
-  document.getElementById('s-fee').textContent = zone ? euro(zone.fee) : '—';
+  document.getElementById('s-fee').textContent = zone ? feeLabel(zone.fee) : '—';
   document.getElementById('s-total').textContent = euro(sub + (zone ? Number(zone.fee) : 0));
   const minHint = document.getElementById('min-hint');
   const below = zone && sub < Number(zone.min_order);
@@ -151,7 +151,7 @@ function showDone(res, data) {
     au ${esc(data.address_line)}, ${esc(data.postcode)} ${esc(data.city)}.</p>
     <div class="panel" style="max-width:480px;margin:1.5rem auto;text-align:left">
       ${lines.map(({ product: p, qty, total: t }) => `<div class="summary-line"><span>${esc(p.name)} × ${qtyLabel(qty, p.unit)}</span><span>${euro(t)}</span></div>`).join('')}
-      <div class="summary-line"><span>Livraison</span><span>${euro(zone.fee)}</span></div>
+      <div class="summary-line"><span>Livraison</span><span>${feeLabel(zone.fee)}</span></div>
       <div class="summary-line summary-total"><span>Total</span><span>${euro(total)}</span></div>
       <p class="hint">Paiement : ${esc(PAYMENT[data.payment_method])}</p>
     </div>

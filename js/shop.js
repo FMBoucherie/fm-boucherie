@@ -1,7 +1,7 @@
 import { SHOP, SLOTS } from './config.js';
 import { fetchZones } from './api.js';
 import { cart } from './cart.js';
-import { mountLayout, euro, esc, unitLabel, qtyLabel, step, toast, openCart } from './ui.js';
+import { mountLayout, euro, esc, unitLabel, qtyLabel, step, toast, openCart, feeLabel } from './ui.js';
 
 const { products } = await mountLayout('shop');
 
@@ -78,7 +78,7 @@ fetchZones().then((zones) => {
   document.getElementById('zones').innerHTML = Object.entries(byCity).map(([city, z]) => `
     <div class="zone"><strong>${esc(city)}</strong>
       <span class="muted small">${z.cps.length > 3 ? `${z.cps[0]} → ${z.cps[z.cps.length - 1]}` : z.cps.join(', ')}</span>
-      <span class="small">Livraison ${euro(z.fee)} · min. ${euro(z.min)}</span></div>`).join('');
+      <span class="small">Livraison ${Number(z.fee) > 0 ? euro(z.fee) : '<strong class="free">offerte</strong>'} · min. ${euro(z.min)}</span></div>`).join('');
 }).catch(() => {});
 
 // ---------- Contact ----------
